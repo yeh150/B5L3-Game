@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>B5L3 Mythology in Famous Brands - 品牌神話傳奇</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 品牌神話主題：深岩灰與金色，象徵經典、歷史與權威 */
+        body { font-family: 'Noto Sans TC', 'Nunito', sans-serif; touch-action: manipulation; background-color: #f8fafc; } /* Slate-50 */
+        
+        .theme-bg { background-color: #0f172a; } /* Slate-900 */
+        .theme-text { color: #334155; } /* Slate-700 */
+        .theme-accent { color: #d97706; } /* Amber-600 */
+        .font-classic { font-family: 'Cinzel', serif; } /* Classic font for headers */
+        
+        .pulse-ring { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); animation: pulse-gold 1.5s infinite; }
+        @keyframes pulse-gold {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(234, 179, 8, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+        .card-selected { 
+            border-color: #0f172a !important; 
+            background-color: #e2e8f0 !important; 
+            border-width: 3px !important;
+            transform: scale(0.98);
+        }
+        .shake { animation: shake 0.5s; }
+        @keyframes shake {
+            0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); }
+        }
+        .progress-bar { transition: width 1s linear; }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center overflow-hidden bg-gradient-to-br from-slate-100 to-gray-200">
+
+    <!-- APP CONTAINER -->
+    <div id="app" class="w-full max-w-md h-full bg-white shadow-2xl relative overflow-hidden sm:rounded-xl sm:h-[95vh] sm:my-4 sm:border-4 sm:border-slate-800 flex flex-col">
+        
+        <!-- HEADER -->
+        <div class="theme-bg text-white p-4 z-20 shadow-md flex justify-between items-center shrink-0 border-b-4 border-amber-500">
+            <h1 class="font-bold text-lg font-classic tracking-wider"><i class="fas fa-landmark mr-2 text-amber-400"></i>Mythology & Brands</h1>
+            <div class="flex items-center space-x-2">
+                <span id="level-badge" class="text-xs bg-slate-700 px-2 py-1 rounded-full hidden border border-slate-500">Level 1</span>
+                <span id="score-display" class="font-mono font-bold hidden text-amber-400">0%</span>
+            </div>
+        </div>
+
+        <!-- CONTENT AREA (Scrollable) -->
+        <div id="main-content" class="flex-1 relative overflow-y-auto overflow-x-hidden">
+            
+            <!-- VIEW: START -->
+            <div id="view-start" class="h-full flex flex-col justify-center items-center p-8 space-y-6">
+                <div class="text-center space-y-4">
+                    <div class="w-28 h-28 bg-slate-900 rounded-full flex items-center justify-center mx-auto mb-2 text-6xl shadow-xl border-4 border-amber-500 relative">
+                        🏛️
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-800 tracking-wider mb-1">品牌神話<br><span class="text-amber-600 text-2xl">傳奇解密</span></h2>
+                        <div class="h-1 w-20 bg-slate-800 mx-auto rounded-full"></div>
+                    </div>
+                    <p class="text-slate-500 font-bold text-sm uppercase tracking-widest">B5L3: Mythology in Famous Brands</p>
+                </div>
+                
+                <div class="bg-slate-50 p-5 rounded-xl w-full text-sm space-y-4 border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-900 mb-2 text-base border-b pb-2"><i class="fas fa-scroll mr-2 text-amber-600"></i>解密任務：</h3>
+                    <p class="flex items-center"><span class="w-6 h-6 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold mr-3">1</span> <span class="font-bold text-slate-700">聽音辨義</span>：專業主播發音挑戰</p>
+                    <p class="flex items-center"><span class="w-6 h-6 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold mr-3">2</span> <span class="font-bold text-slate-700">神話配對</span>：90秒極速連結</p>
+                    <p class="flex items-center"><span class="w-6 h-6 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold mr-3">3</span> <span class="font-bold text-slate-700">口說傳奇</span>：自信唸出單字</p>
+                    <div class="mt-2 pt-2 border-t border-slate-200">
+                        <p class="text-red-600 text-xs font-bold text-center"><i class="fas fa-lock mr-1"></i> 需達 80% 正確率以解鎖下一關</p>
+                    </div>
+                </div>
+
+                <div class="w-full space-y-3">
+                    <input type="text" id="username-input" placeholder="請輸入探索者姓名" class="w-full p-3 border-2 border-slate-300 rounded-xl text-center focus:outline-none focus:border-slate-800 bg-white text-lg font-bold text-slate-900 placeholder-slate-400">
+                    <button onclick="startGame()" class="w-full theme-bg hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow-lg active:scale-95 transition flex items-center justify-center text-lg border-b-4 border-slate-950">
+                        <i class="fas fa-key mr-2 text-amber-400"></i> 開啟寶藏
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW: LEVEL INTRO (Transition) -->
+            <div id="view-intro" class="h-full flex flex-col justify-center items-center p-8 hidden bg-slate-900 text-white z-30 absolute top-0 left-0 w-full">
+                <div class="text-center animate-bounce">
+                    <i id="intro-icon" class="fas fa-headphones-alt text-7xl mb-6 text-amber-400 drop-shadow-lg"></i>
+                    <h2 id="intro-title" class="text-4xl font-bold mb-2 tracking-wide font-classic">Level 1</h2>
+                    <p id="intro-desc" class="text-slate-300 text-xl font-bold">聽音辨義</p>
+                </div>
+                <button onclick="startLevelActual()" class="mt-12 bg-amber-500 text-slate-900 font-bold py-3 px-10 rounded-full shadow-xl hover:bg-amber-400 active:scale-95 transition transform hover:-translate-y-1 border-2 border-amber-300">
+                    Enter the Myth
+                </button>
+            </div>
+
+            <!-- VIEW: LEVEL 1 (Listening) -->
+            <div id="view-level1" class="h-full flex flex-col p-6 hidden">
+                <div class="flex-1 flex flex-col justify-center items-center space-y-8">
+                    <!-- Progress -->
+                    <div class="w-full h-3 bg-slate-200 rounded-full mb-4">
+                        <div id="l1-progress" class="h-full bg-slate-800 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Audio Button -->
+                    <div class="relative group">
+                        <button onclick="playL1Audio()" class="w-36 h-36 rounded-full bg-slate-800 text-white shadow-2xl flex items-center justify-center active:scale-95 transition hover:bg-slate-700 border-4 border-amber-500">
+                             <i class="fas fa-broadcast-tower text-5xl"></i>
+                        </button>
+                        <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-slate-500 text-xs font-bold w-full text-center">點擊聆聽 (主播音)</span>
+                    </div>
+
+                    <!-- Options -->
+                    <div id="l1-options" class="w-full grid grid-cols-1 gap-3">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: LEVEL 2 (Matching) -->
+            <div id="view-level2" class="h-full flex flex-col hidden relative">
+                <!-- Timer Bar -->
+                <div class="w-full h-3 bg-slate-200">
+                    <div id="l2-timer-bar" class="h-full bg-amber-500 progress-bar" style="width: 100%"></div>
+                </div>
+                <div class="text-center py-2 bg-slate-100 border-b border-slate-200 flex justify-between px-4 shadow-sm z-10">
+                    <span class="text-sm text-slate-600 font-bold">剩餘: <span id="l2-remaining" class="font-bold text-slate-900 text-lg">10</span> 組</span>
+                    <span class="text-sm text-slate-600 font-bold">時間: <span id="l2-time-text" class="font-bold text-red-600 text-lg">90</span>s</span>
+                </div>
+
+                <!-- Grid Container (Scrollable) -->
+                <div id="l2-grid" class="flex-1 grid grid-cols-2 gap-3 p-4 content-start overflow-y-auto pb-20 bg-slate-50">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- VIEW: LEVEL 3 (Speaking) -->
+            <div id="view-level3" class="h-full flex flex-col p-6 hidden">
+                <div class="text-center mb-6">
+                     <div class="w-full h-3 bg-slate-200 rounded-full mb-2">
+                        <div id="l3-progress" class="h-full bg-amber-500 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-slate-400 font-bold">Question <span id="l3-q-num">1</span> / 10</p>
+                </div>
+
+                <div class="flex-1 flex flex-col items-center justify-center space-y-6">
+                    <!-- Word Card -->
+                    <div class="w-full bg-white border-4 border-slate-800 rounded-sm shadow-xl p-8 text-center relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-amber-500 text-slate-900 px-6 py-1 text-xs font-bold shadow-md border-2 border-slate-900 tracking-widest">
+                            SPEAKING
+                        </div>
+                        <h2 id="l3-word" class="text-4xl font-black text-slate-900 mb-2 mt-4 font-classic">Example</h2>
+                        <h3 id="l3-meaning" class="text-xl text-slate-600 font-bold">範例</h3>
+                        
+                        <!-- Play Audio Button -->
+                        <button onclick="playL3Hint()" class="mt-6 bg-slate-100 text-slate-700 px-5 py-2 rounded-full text-sm font-bold flex items-center justify-center mx-auto hover:bg-slate-200 transition border border-slate-300">
+                            <i class="fas fa-volume-up mr-2"></i> 聽示範發音
+                        </button>
+                    </div>
+
+                    <!-- Feedback -->
+                    <div id="l3-feedback" class="h-12 flex items-center justify-center text-center">
+                        <p class="text-slate-400 text-sm font-bold animate-pulse">👇 點擊麥克風開始錄音</p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="mt-auto pb-8 w-full flex items-center justify-center relative px-6">
+                    
+                    <!-- Mic Button (Center) -->
+                    <button id="l3-mic-btn" onclick="toggleL3Mic()" class="w-20 h-20 rounded-full bg-red-600 text-white shadow-xl flex items-center justify-center active:scale-95 transition text-3xl z-10 border-4 border-red-100 ring-4 ring-red-50">
+                        <i id="l3-mic-icon" class="fas fa-microphone"></i>
+                    </button>
+
+                    <!-- Skip Button (Right) -->
+                    <button onclick="skipL3Question()" class="absolute right-4 flex flex-col items-center justify-center text-slate-400 hover:text-slate-800 transition group p-2">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mb-1 group-hover:bg-slate-100 shadow-sm border border-slate-200">
+                            <i class="fas fa-forward text-base"></i>
+                        </div>
+                        <span class="text-xs font-bold">略過</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- VIEW: RESULT / FAIL -->
+            <div id="view-result" class="h-full flex flex-col justify-center items-center p-6 hidden bg-white">
+                <div id="result-card" class="w-full max-w-sm bg-white rounded-none shadow-2xl border-4 border-slate-900 p-6 text-center relative overflow-hidden">
+                    <!-- Decorative background shapes -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-amber-100 rounded-full opacity-50"></div>
+                    <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-slate-200 rounded-full opacity-50"></div>
+
+                    <div id="result-header" class="mb-4 relative z-10">
+                        <div class="w-20 h-20 bg-slate-900 rounded-full flex items-center justify-center mx-auto mb-2 text-4xl text-amber-500 shadow-lg border-4 border-amber-500">👑</div>
+                        <h2 class="text-2xl font-black text-slate-800 font-classic">CHALLENGE REPORT</h2>
+                        <p id="result-user" class="text-slate-600 font-bold text-lg mt-1 border-b-2 border-amber-500 inline-block px-4 pb-1">Player 1</p>
+                    </div>
+
+                    <!-- Scores Table -->
+                    <div class="space-y-3 mb-6 relative z-10">
+                        <div class="flex justify-between items-center p-3 bg-slate-50 border-l-4 border-slate-800">
+                            <span class="text-sm font-bold text-slate-600">L1 聽力</span>
+                            <span id="score-l1" class="font-mono font-black text-lg text-slate-900">--%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-50 border-l-4 border-slate-800">
+                            <span class="text-sm font-bold text-slate-600">L2 配對</span>
+                            <span id="score-l2" class="font-mono font-black text-lg text-slate-900">--%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-50 border-l-4 border-slate-800">
+                            <span class="text-sm font-bold text-slate-600">L3 口說</span>
+                            <span id="score-l3" class="font-mono font-black text-lg text-slate-900">--%</span>
+                        </div>
+                    </div>
+
+                    <div id="result-message-box" class="bg-amber-50 p-4 mb-4 border border-amber-200 relative z-10">
+                        <p id="result-comment" class="text-amber-800 font-bold text-sm">評語載入中...</p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div id="action-buttons" class="relative z-10">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Data & Logic -->
+    <script>
+        // --- 1. DATA (B5L3 Mythology in Famous Brands - Updated) ---
+        // Context: Mythology, Brand, Logo, Siren, Victory, Inspiration, Associate
+        const vocabDB = [
+            { id: 1, en: "mythology", ch: "神話" },
+            { id: 2, en: "brand", ch: "品牌" },
+            { id: 3, en: "logo", ch: "商標" },
+            { id: 4, en: "creature", ch: "生物" },
+            { id: 5, en: "siren", ch: "海妖/警報器" },
+            { id: 6, en: "attract", ch: "吸引" },
+            { id: 7, en: "customer", ch: "顧客" },
+            { id: 8, en: "victory", ch: "勝利" },
+            { id: 9, en: "founder", ch: "創辦人" },
+            { id: 10, en: "appealing", ch: "有吸引力的" },
+            { id: 11, en: "achieve", ch: "達成" },
+            { id: 12, en: "inspiration", ch: "靈感" },
+            { id: 13, en: "associate", ch: "聯想/連結" },
+            { id: 14, en: "unique", ch: "獨特的" },
+            { id: 15, en: "quality", ch: "品質/特質" },
+            { id: 16, en: "figure", ch: "人物/數字" },
+            { id: 17, en: "tempt", ch: "誘惑" }
+        ];
+
+        // --- 2. STATE ---
+        let gameState = {
+            user: "",
+            currentLevel: 1, // 1, 2, 3
+            scores: { l1: 0, l2: 0, l3: 0 },
+            l1Data: [],
+            l1Index: 0,
+            l1CorrectCount: 0,
+            l2Data: [],
+            l2PairsLeft: 0,
+            l2TimeLeft: 0,
+            l2Timer: null,
+            l2Selected: null,
+            l2Lock: false,
+            l3Data: [],
+            l3Index: 0,
+            l3CorrectCount: 0,
+            l3MistakeMade: false
+        };
+
+        let recognition;
+        let isListening = false;
+
+        // --- 3. CORE FUNCTIONS ---
+
+        function startGame() {
+            const name = document.getElementById('username-input').value.trim();
+            if(!name) return alert("請輸入探索者姓名！");
+            gameState.user = name;
+            gameState.currentLevel = 1;
+            
+            initSpeech();
+            startLevel(1);
+        }
+
+        function startLevel(level) {
+            gameState.currentLevel = level;
+            
+            const views = ['view-start', 'view-intro', 'view-level1', 'view-level2', 'view-level3', 'view-result'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+            
+            const intro = document.getElementById('view-intro');
+            intro.classList.remove('hidden');
+            
+            const titles = ["聽音辨義", "神話配對", "口說傳奇"];
+            const icons = ["fa-headphones-alt", "fa-bolt", "fa-microphone-alt"];
+            const descs = ["聆聽主播發音，選出正確中文 (專業版)", "90秒內完成單字連結 (隨機10題)", "大聲唸出單字，展現自信 (隨機10題)"];
+            
+            document.getElementById('intro-title').innerText = `Level ${level}: ${titles[level-1]}`;
+            document.getElementById('intro-icon').className = `fas ${icons[level-1]} text-7xl mb-6 text-amber-400 drop-shadow-md`;
+            document.getElementById('intro-desc').innerText = descs[level-1];
+            
+            document.getElementById('level-badge').innerText = `Level ${level}`;
+            document.getElementById('level-badge').classList.remove('hidden');
+        }
+
+        function startLevelActual() {
+            document.getElementById('view-intro').classList.add('hidden');
+            const level = gameState.currentLevel;
+
+            if (level === 1) initLevel1();
+            else if (level === 2) initLevel2();
+            else if (level === 3) initLevel3();
+        }
+
+        // --- LEVEL 1: LISTENING ---
+        function initLevel1() {
+            document.getElementById('view-level1').classList.remove('hidden');
+            gameState.l1Data = shuffle([...vocabDB]);
+            gameState.l1Index = 0;
+            gameState.l1CorrectCount = 0;
+            renderLevel1Question();
+        }
+
+        function renderLevel1Question() {
+            if (gameState.l1Index >= gameState.l1Data.length) {
+                endLevel1();
+                return;
+            }
+
+            const current = gameState.l1Data[gameState.l1Index];
+            const pct = (gameState.l1Index / gameState.l1Data.length) * 100;
+            document.getElementById('l1-progress').style.width = `${pct}%`;
+
+            // Play anchor audio automatically
+            setTimeout(() => playL1Audio(), 500);
+
+            const others = vocabDB.filter(w => w.id !== current.id);
+            const wrongOptions = shuffle(others).slice(0, 3);
+            const options = shuffle([current, ...wrongOptions]);
+
+            const container = document.getElementById('l1-options');
+            container.innerHTML = "";
+            
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full bg-white border-2 border-slate-200 p-4 rounded-lg text-slate-800 font-bold shadow-sm hover:bg-slate-50 active:bg-slate-200 transition text-lg";
+                btn.innerText = opt.ch;
+                btn.onclick = () => checkLevel1Answer(opt.id, current.id, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function playL1Audio() {
+            const current = gameState.l1Data[gameState.l1Index];
+            // Use 'true' for isAnchor to trigger professional settings
+            speak(current.en, 0.9, true);
+        }
+
+        function checkLevel1Answer(selectedId, correctId, btn) {
+            const btns = document.getElementById('l1-options').children;
+            for(let b of btns) b.disabled = true;
+
+            if (selectedId === correctId) {
+                btn.classList.add('bg-green-100', 'border-green-600', 'text-green-800');
+                gameState.l1CorrectCount++;
+                setTimeout(() => {
+                    gameState.l1Index++;
+                    renderLevel1Question();
+                }, 800);
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-700');
+                for(let b of btns) {
+                    if (b.innerText === gameState.l1Data[gameState.l1Index].ch) {
+                        b.classList.add('bg-green-100', 'border-green-600');
+                    }
+                }
+                setTimeout(() => {
+                    gameState.l1Index++;
+                    renderLevel1Question();
+                }, 1500);
+            }
+        }
+
+        function endLevel1() {
+            const accuracy = Math.round((gameState.l1CorrectCount / gameState.l1Data.length) * 100);
+            gameState.scores.l1 = accuracy;
+            
+            if (accuracy >= 80) {
+                showResultScreen(true, "Level 1 挑戰成功！前往下一關", () => startLevel(2));
+            } else {
+                showResultScreen(false, "挑戰失敗！請再試一次", () => startLevel(1));
+            }
+        }
+
+        // --- LEVEL 2: MATCHING ---
+        function initLevel2() {
+            document.getElementById('view-level2').classList.remove('hidden');
+            const selection = shuffle([...vocabDB]).slice(0, 10);
+            gameState.l2Data = selection;
+            gameState.l2PairsLeft = 10;
+            gameState.l2TimeLeft = 90;
+            gameState.l2Selected = null;
+            gameState.l2Lock = false;
+
+            let cards = [];
+            selection.forEach(item => {
+                cards.push({ id: item.id, type: 'en', text: item.en });
+                cards.push({ id: item.id, type: 'ch', text: item.ch });
+            });
+            cards = shuffle(cards);
+
+            const grid = document.getElementById('l2-grid');
+            grid.innerHTML = "";
+            cards.forEach(card => {
+                const el = document.createElement('div');
+                el.className = "bg-white p-2 rounded-lg shadow-sm border-2 border-slate-200 flex items-center justify-center text-center cursor-pointer h-24 font-bold text-sm select-none active:scale-95 transition hover:border-slate-400 text-slate-800";
+                el.innerText = card.text;
+                el.dataset.id = card.id;
+                el.dataset.type = card.type;
+                el.onclick = () => handleCardClick(el);
+                grid.appendChild(el);
+            });
+
+            document.getElementById('l2-remaining').innerText = 10;
+            document.getElementById('l2-time-text').innerText = 90;
+            document.getElementById('l2-timer-bar').style.width = '100%';
+
+            if (gameState.l2Timer) clearInterval(gameState.l2Timer);
+            gameState.l2Timer = setInterval(() => {
+                gameState.l2TimeLeft--;
+                document.getElementById('l2-time-text').innerText = gameState.l2TimeLeft;
+                const pct = (gameState.l2TimeLeft / 90) * 100;
+                document.getElementById('l2-timer-bar').style.width = `${pct}%`;
+
+                if (gameState.l2TimeLeft <= 0) {
+                    clearInterval(gameState.l2Timer);
+                    endLevel2(false);
+                }
+            }, 1000);
+        }
+
+        function handleCardClick(el) {
+            if (gameState.l2Lock || el.style.display === 'none' || el.classList.contains('card-selected')) return;
+
+            el.classList.add('card-selected');
+
+            if (!gameState.l2Selected) {
+                gameState.l2Selected = el;
+            } else {
+                const first = gameState.l2Selected;
+                gameState.l2Lock = true;
+
+                if (first.dataset.id === el.dataset.id && first.dataset.type !== el.dataset.type) {
+                    setTimeout(() => {
+                        first.style.display = 'none';
+                        el.style.display = 'none';
+                        first.classList.remove('card-selected');
+                        el.classList.remove('card-selected');
+                        
+                        gameState.l2PairsLeft--;
+                        document.getElementById('l2-remaining').innerText = gameState.l2PairsLeft;
+                        gameState.l2Selected = null;
+                        gameState.l2Lock = false;
+
+                        if (gameState.l2PairsLeft === 0) {
+                            clearInterval(gameState.l2Timer);
+                            endLevel2(true);
+                        }
+                    }, 300);
+                } else {
+                    setTimeout(() => {
+                        first.classList.add('shake', 'border-red-400', 'bg-red-50');
+                        el.classList.add('shake', 'border-red-400', 'bg-red-50');
+                        first.classList.remove('card-selected');
+                        el.classList.remove('card-selected');
+                    }, 100);
+
+                    setTimeout(() => {
+                        first.classList.remove('shake', 'border-red-400', 'bg-red-50');
+                        el.classList.remove('shake', 'border-red-400', 'bg-red-50');
+                        gameState.l2Selected = null;
+                        gameState.l2Lock = false;
+                    }, 800);
+                }
+            }
+        }
+
+        function endLevel2(finished) {
+            const pairsFound = 10 - gameState.l2PairsLeft;
+            const score = Math.round((pairsFound / 10) * 100);
+            gameState.scores.l2 = score;
+
+            if (score >= 80) {
+                showResultScreen(true, "Level 2 通關！前往最終關", () => startLevel(3));
+            } else {
+                showResultScreen(false, "時間到！完成度不足，請再試一次", () => startLevel(2));
+            }
+        }
+
+        // --- LEVEL 3: SPEAKING ---
+        function initLevel3() {
+            document.getElementById('view-level3').classList.remove('hidden');
+            gameState.l3Data = shuffle([...vocabDB]).slice(0, 10);
+            gameState.l3Index = 0;
+            gameState.l3CorrectCount = 0;
+            renderLevel3Question();
+        }
+
+        function renderLevel3Question() {
+            if (gameState.l3Index >= gameState.l3Data.length) {
+                endLevel3();
+                return;
+            }
+
+            const current = gameState.l3Data[gameState.l3Index];
+            gameState.l3MistakeMade = false;
+
+            document.getElementById('l3-progress').style.width = `${(gameState.l3Index / 10) * 100}%`;
+            document.getElementById('l3-q-num').innerText = gameState.l3Index + 1;
+
+            document.getElementById('l3-word').innerText = capitalize(current.en);
+            document.getElementById('l3-meaning').innerText = current.ch;
+
+            document.getElementById('l3-feedback').innerHTML = '<p class="text-slate-400 text-sm font-bold animate-pulse">👇 點擊麥克風開始錄音</p>';
+            resetMicUI();
+        }
+
+        function toggleL3Mic() {
+            if (!recognition) { alert("瀏覽器不支援"); return; }
+            if (isListening) {
+                recognition.stop();
+                isListening = false;
+                resetMicUI();
+            } else {
+                try { recognition.start(); } 
+                catch(e) { recognition.stop(); isListening = false; resetMicUI(); }
+            }
+        }
+
+        function resetMicUI() {
+            const micBtn = document.getElementById('l3-mic-btn');
+            micBtn.disabled = false;
+            micBtn.classList.remove('bg-gray-400', 'bg-red-600', 'pulse-ring');
+            micBtn.classList.add('bg-red-600');
+            document.getElementById('l3-mic-icon').className = "fas fa-microphone";
+        }
+
+        function skipL3Question() {
+            if (recognition) recognition.abort();
+            isListening = false;
+            gameState.l3Index++;
+            renderLevel3Question();
+        }
+
+        function playL3Hint() {
+            const word = gameState.l3Data[gameState.l3Index].en;
+            speak(word, 0.9, true); // Use anchor voice for hint too
+        }
+
+        function initSpeech() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+
+                recognition.onstart = () => {
+                    isListening = true;
+                    const btn = document.getElementById('l3-mic-btn');
+                    btn.classList.add('pulse-ring', 'bg-red-600');
+                    btn.classList.remove('bg-red-600');
+                    document.getElementById('l3-mic-icon').className = "fas fa-stop";
+                    document.getElementById('l3-feedback').innerHTML = '<p class="text-red-600 animate-pulse font-bold">聆聽中...請說英文</p>';
+                };
+
+                recognition.onend = () => { isListening = false; resetMicUI(); };
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript.toLowerCase();
+                    checkSpeaking(transcript);
+                };
+
+                recognition.onerror = (event) => {
+                    if (event.error === 'no-speech') {
+                         document.getElementById('l3-feedback').innerHTML = '<p class="text-amber-600 font-bold">沒聽到聲音，請再試一次</p>';
+                    } else {
+                        document.getElementById('l3-feedback').innerHTML = '<p class="text-slate-400 font-bold">收音中斷，請重按麥克風</p>';
+                    }
+                    isListening = false;
+                    resetMicUI();
+                };
+            }
+        }
+
+        function checkSpeaking(transcript) {
+            const target = gameState.l3Data[gameState.l3Index].en.toLowerCase();
+            let isCorrect = false;
+
+            if (transcript.includes(target) || target === transcript) isCorrect = true;
+            // Fuzzy match logic
+            if (target.length > 4 && Math.abs(transcript.length - target.length) < 3 && transcript.startsWith(target[0])) isCorrect = true;
+
+            if (isCorrect) {
+                document.getElementById('l3-feedback').innerHTML = `<p class="text-green-600 font-bold"><i class="fas fa-check"></i> Great! (${transcript})</p>`;
+                if(!gameState.l3MistakeMade) gameState.l3CorrectCount++;
+                setTimeout(() => {
+                    gameState.l3Index++;
+                    renderLevel3Question();
+                }, 1500);
+            } else {
+                gameState.l3MistakeMade = true;
+                document.getElementById('l3-feedback').innerHTML = `<p class="text-red-500 font-bold">不正確 (聽到: ${transcript})</p>`;
+            }
+        }
+
+        function endLevel3() {
+            const accuracy = Math.round((gameState.l3CorrectCount / 10) * 100);
+            gameState.scores.l3 = accuracy;
+            if (accuracy >= 80) showFinalResult();
+            else showResultScreen(false, "L3 準確率未達標，請多聽示範發音！", () => startLevel(3));
+        }
+
+        function showResultScreen(isPass, msg, action) {
+            const views = ['view-start', 'view-intro', 'view-level1', 'view-level2', 'view-level3', 'view-result'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+            document.getElementById('view-result').classList.remove('hidden');
+            
+            updateScoreTable();
+            document.getElementById('result-user').innerText = gameState.user;
+            document.getElementById('result-comment').innerText = msg;
+            
+            const btnContainer = document.getElementById('action-buttons');
+            btnContainer.innerHTML = "";
+            const btn = document.createElement('button');
+            btn.className = isPass ? "w-full bg-green-600 text-white font-bold py-3 rounded-none shadow-lg hover:bg-green-700 transition uppercase tracking-widest" : "w-full bg-red-600 text-white font-bold py-3 rounded-none shadow-lg hover:bg-red-700 transition uppercase tracking-widest";
+            btn.innerText = isPass ? "NEXT LEVEL / FINISH" : "RETRY LEVEL";
+            btn.onclick = action;
+            btnContainer.appendChild(btn);
+        }
+
+        function showFinalResult() {
+            showResultScreen(true, "恭喜！您已解開品牌神話之謎！🏛️", null);
+            
+            const avg = (gameState.scores.l1 + gameState.scores.l2 + gameState.scores.l3) / 3;
+            let comment = "";
+            if (avg >= 95) comment = "傳奇般的表現！奧林帕斯眾神為你喝采！👑";
+            else if (avg >= 90) comment = "Excellent! 你擁有勝利女神般的智慧！🔥";
+            else if (avg >= 80) comment = "Very Good! 品牌大師就是你！👍";
+            else comment = "Good job! 繼續探索更多知識吧！💪";
+
+            document.getElementById('result-comment').innerText = comment;
+            document.getElementById('result-comment').classList.add('text-lg');
+            document.getElementById('action-buttons').innerHTML = `
+                <div class="mt-4 text-center">
+                    <p class="text-red-600 font-bold animate-pulse text-sm mb-4"><i class="fas fa-camera"></i> 請現在截圖此畫面繳交作業</p>
+                    <button onclick="location.reload()" class="text-slate-400 underline text-sm hover:text-slate-600">回到首頁</button>
+                </div>
+            `;
+        }
+
+        function updateScoreTable() {
+            document.getElementById('score-l1').innerText = gameState.scores.l1 > 0 ? gameState.scores.l1 + "%" : "--";
+            document.getElementById('score-l2').innerText = gameState.scores.l2 > 0 ? gameState.scores.l2 + "%" : "--";
+            document.getElementById('score-l3').innerText = gameState.scores.l3 > 0 ? gameState.scores.l3 + "%" : "--";
+        }
+
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function speak(text, rate = 0.9, isAnchor = false) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = rate;
+            
+            if (isAnchor) {
+                // Anchor Settings: Standard pitch, steady rate
+                utterance.pitch = 1.0; 
+                utterance.rate = 0.9; 
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    </script>
+</body>
+</html>
